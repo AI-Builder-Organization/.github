@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: "*/10 * * * *"  # every 10 minutes (GitHub may delay scheduled runs by a few minutes)
   workflow_dispatch: {}     # "Run workflow" button for an update now
+  repository_dispatch:      # sent by every repo when a PR is opened, merged or closed
+    types: [pr-changed]
 permissions:
   contents: write           # to commit profile/README.md in this repository
 concurrency: status-page
